@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.provider.OpenableColumns;
+import android.util.Base64;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -19,6 +20,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -127,6 +130,32 @@ public class MainActivity extends Activity {
         public String pendingName() {
             return pendingUri != null ? pendingName : "";
         }
+
+        /** Ekran goruntusunu (PNG, base64) Android paylasim menusuyle paylasir. */
+        @JavascriptInterface
+        public void shareImage(String base64, String name) {
+            try {
+                byte[] png = Base64.decode(base64, Base64.DEFAULT);
+                String safe = (name == null ? "model.png" : name).replaceAll("[^A-Za-z0-9._ -]", "_");
+                if (!safe.toLowerCase(Locale.ROOT).endsWith(".png")) safe += ".png";
+                File dir = new File(getCacheDir(), "share");
+                if (!dir.exists()) dir.mkdirs();
+                File[] old = dir.listFiles();
+                if (old != null) for (File o : old) o.delete();
+                File out = new File(dir, safe);
+                try (FileOutputStream fo = new FileOutputStream(out)) { fo.write(png); }
+                Uri uri = Uri.parse("content://" + ShareProvider.AUTHORITY + "/" + Uri.encode(safe));
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("image/png");
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Intent chooser = Intent.createChooser(send, "Görüntüyü paylaş");
+                chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                runOnUiThread(() -> startActivity(chooser));
+            } catch (Exception e) {
+                runOnUiThread(() -> android.widget.Toast.makeText(MainActivity.this, "Paylaşılamadı: " + e.getMessage(), android.widget.Toast.LENGTH_LONG).show());
+            }
+        }
     }
 
     /** assets/ klasorunu ve gelen dosyayi https uzerinden sunar. */
@@ -221,6 +250,7 @@ public class MainActivity extends Activity {
         if (web != null) {
             web.evaluateJavascript(
                 "(function(){var d=document.getElementById('kdlg');if(d&&!d.hidden){d.hidden=true;return 1}" +
+                "var dl=document.querySelector('.dlg:not([hidden])');if(dl){dl.hidden=true;return 1}" +
                 "var p=document.querySelector('.panel:not(.off)');if(p&&innerWidth<=820){var b=p.querySelector('[data-cl]');if(b){b.click();return 1}}return 0})()",
                 v -> { if (!"1".equals(v)) MainActivity.super.onBackPressed(); });
         } else {

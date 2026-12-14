@@ -50,6 +50,7 @@ svg.ic{width:22px;height:22px;display:block}
 <div class="grp"><div class="bs">
 <label class="tb" title="Dosya aç (O)" tabindex="0"><i class="ti ti-folder-open" aria-hidden="true"></i><span>Aç</span><input id="fin" type="file" accept=".step,.stp,.iges,.igs,.brep,.brp,.zip" hidden></label>
 <button class="tb" id="sample" title="Örnek montajı aç"><i class="ti ti-package" aria-hidden="true"></i><span>Örnek</span></button>
+<button class="tb" id="recent" title="Son dosyalar (R)"><i class="ti ti-history" aria-hidden="true"></i><span>Son</span></button>
 </div><div class="gl">Dosya</div></div>
 <div class="grp"><div class="bs">
 <button class="tb" id="fit" title="Ekrana sığdır (F)"><i class="ti ti-zoom-scan" aria-hidden="true"></i><span>Sığdır</span></button>
@@ -73,7 +74,8 @@ svg.ic{width:22px;height:22px;display:block}
 </div><div class="gl">Kesit</div></div>
 <div class="grp"><div class="bs">
 <button class="tb" id="expon" title="Patlatma (P)" aria-pressed="false"><i class="ti ti-arrows-maximize" aria-hidden="true"></i><span>Patlat</span></button>
-<button class="tb" id="meas" title="İki nokta arası ölçü (M)" aria-pressed="false"><i class="ti ti-ruler-measure" aria-hidden="true"></i><span>Ölçü</span></button>
+<button class="tb" id="meas" title="Ölçü (M)" aria-pressed="false"><i class="ti ti-ruler-measure" aria-hidden="true"></i><span>Ölçü</span></button>
+<button class="tb" id="noteb" title="Not ekle (N)" aria-pressed="false"><i class="ti ti-message-plus" aria-hidden="true"></i><span>Not</span></button>
 </div><div class="gl">Araçlar</div></div>
 <div class="grp"><div class="bs">
 <button class="tb" id="iso1" title="Seçileni yalnız göster (I)"><i class="ti ti-focus-2" aria-hidden="true"></i><span>Yalnız</span></button>
@@ -81,6 +83,9 @@ svg.ic{width:22px;height:22px;display:block}
 <button class="tb" id="hide1" title="Seçileni gizle (H)"><i class="ti ti-eye-off" aria-hidden="true"></i><span>Gizle</span></button>
 <button class="tb" id="showall" title="Tümünü göster"><i class="ti ti-eye" aria-hidden="true"></i><span>Tümü</span></button>
 </div><div class="gl">Seçim</div></div>
+<div class="grp"><div class="bs">
+<button class="tb" id="shot" title="Görüntüyü paylaş (G)"><i class="ti ti-camera" aria-hidden="true"></i><span>Görüntü</span></button>
+</div><div class="gl">Paylaş</div></div>
 <div class="grp"><div class="bs">
 <button class="tb" id="pl" title="Montaj ağacı paneli" aria-pressed="true"><i class="ti ti-layout-sidebar-left-collapse" aria-hidden="true"></i><span>Ağaç</span></button>
 <button class="tb" id="pr" title="Özellikler paneli" aria-pressed="true"><i class="ti ti-layout-sidebar-right-collapse" aria-hidden="true"></i><span>Özellik</span></button>
@@ -140,6 +145,8 @@ svg.ic{width:22px;height:22px;display:block}
 .tp .h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
 .tp .h b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .tp input{width:100%;accent-color:var(--acc);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chips button{display:flex;align-items:center;gap:4px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:13px;min-height:36px}.chips button[aria-pressed=true]{background:#8fd3ff26;color:var(--acc);border-color:#8fd3ff66}.chips .ti{font-size:16px}
+.ml.nt{border-color:#ffd166;background:#2b2410f0;color:#ffe7a3;pointer-events:auto;cursor:pointer;transform:translate(-50%,-125%);max-width:220px;overflow:hidden;text-overflow:ellipsis}
 .ml{position:absolute;transform:translate(-50%,-140%);background:#15191df0;border:1px solid var(--sel);color:var(--ink);font-weight:600;font-size:13px;padding:2px 8px;border-radius:4px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ml.res{background:var(--sel);color:#2a0612;transform:translate(-50%,40%)}
 #hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#15191de6;border:1px solid var(--line);color:var(--ink);font-size:13px;padding:5px 12px;border-radius:6px;pointer-events:none;white-space:nowrap}
@@ -149,6 +156,7 @@ svg.ic{width:22px;height:22px;display:block}
 <canvas id="c" aria-label="3D görünüm"></canvas>
 <div id="tool">
 <div class="tp" id="tpSec" hidden><div class="h">Kesit konumu <b id="so">—</b></div><input id="sec" type="range" min="0" max="1" step="0.002" value="0.5" aria-label="Kesit konumu"></div>
+<div class="tp" id="tpMeas" hidden><div class="h">Ölçü türü</div><div class="chips"><button data-mm="smart" aria-pressed="true"><i class="ti ti-wand" aria-hidden="true"></i>Akıllı</button><button data-mm="edge" aria-pressed="false"><i class="ti ti-vector-spline" aria-hidden="true"></i>Kenar</button><button data-mm="angle" aria-pressed="false"><i class="ti ti-angle" aria-hidden="true"></i>Açı</button><button data-mm="thick" aria-pressed="false"><i class="ti ti-ruler-3" aria-hidden="true"></i>Kalınlık</button><button data-mm="coord" aria-pressed="false"><i class="ti ti-crosshair" aria-hidden="true"></i>Koordinat</button></div></div>
 <div class="tp" id="tpExp" hidden><div class="h">Patlatma <b id="eo">0%</b></div><input id="exp" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Patlatma miktarı"></div>
 </div>
 <div id="labels"></div>
@@ -159,6 +167,7 @@ svg.ic{width:22px;height:22px;display:block}
 <aside class="panel" id="right"><div class="ph"><i class="ti ti-info-circle" aria-hidden="true"></i>Özellikler<span style="flex:1"></span><button class="phb" data-sz="right" aria-label="Paneli büyüt / küçült"><i class="ti ti-chevron-up" aria-hidden="true"></i></button><button class="phb" data-cl="right" aria-label="Paneli kapat"><i class="ti ti-x" aria-hidden="true"></i></button></div><div class="pb">
 <div class="prop"><h3>Seçim</h3><div id="pSel"><p class="empty">Ağaçtan ya da modelden bir parça seçin. Çift tıklama parçaya yaklaşır.</p></div></div>
 <div class="prop" id="pMeasW" hidden><h3>Ölçü</h3><div id="pMeas"></div></div>
+<div class="prop" id="pNotesW" hidden><h3>Notlar</h3><div id="pNotes"></div></div>
 <div class="prop"><h3>Model</h3><div id="pModel"><p class="empty">—</p></div></div>
 <div class="prop"><h3>Tesselasyon</h3><div class="kv"><dt>Kalite</dt><dd><select id="qual" aria-label="Tesselasyon kalitesi" style="font:inherit;font-size:13px;background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 4px"><option value="0.003">Kaba</option><option value="0.001" selected>Normal</option><option value="0.0003">İnce</option></select></dd></div><p class="empty" style="margin-top:6px">Yeni kalite bir sonraki açılan dosyada uygulanır.</p></div>
 </div></aside>
@@ -182,6 +191,24 @@ svg.ic{width:22px;height:22px;display:block}
 #kdlg kbd{font:600 13px "Hanken Grotesk";background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
 #kdlg button{margin-top:12px;background:var(--acc);color:#0b2233;font-weight:600;padding:8px 16px;border-radius:6px;min-height:40px}
 </style>
+<style>
+.dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20}.dlg[hidden]{display:none}
+.dlg .box{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px 18px;width:min(460px,94vw);max-height:90dvh;overflow:auto}
+.dlg h2{font-size:16px;margin:0 0 10px}.dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.dlg .acts button{padding:8px 16px;border-radius:6px;min-height:40px;border:1px solid var(--line)}.dlg .acts .pri{background:var(--acc);color:#0b2233;font-weight:600;border-color:var(--acc)}
+.dlg textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical;user-select:text}
+.ri{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent}.ri:hover{background:var(--pan2);border-color:var(--line)}
+.ri img{width:72px;height:54px;object-fit:cover;border-radius:4px;background:var(--vp);flex:none}.ri .rt{flex:1;display:flex;flex-direction:column;min-width:0}
+.ri .rt b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ri .rt span{font-size:13px;color:var(--mut)}
+.ri .rdel{width:40px;height:40px;display:grid;place-items:center;color:var(--mut);border-radius:6px;flex:none}.ri .rdel:hover{background:var(--pan);color:var(--ink)}
+#simg{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+.nl{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.nl:first-child{border-top:0}
+.nl b{color:#ffd166;min-width:18px}.nl span{flex:1;word-break:break-word;white-space:pre-wrap}
+.nl button{width:32px;height:32px;display:grid;place-items:center;color:var(--mut);border-radius:4px;flex:none}.nl button:hover{background:var(--pan2);color:var(--ink)}
+</style>
+<div id="ndlg" class="dlg" hidden role="dialog" aria-label="Not"><div class="box"><h2 id="nttl">Not ekle</h2><textarea id="ntext" maxlength="500" placeholder="Notunuzu yazın"></textarea><div class="acts"><button id="ndel" hidden>Sil</button><button id="ncancel">İptal</button><button id="nsave" class="pri">Kaydet</button></div></div></div>
+<div id="rdlg" class="dlg" hidden role="dialog" aria-label="Son dosyalar"><div class="box"><h2>Son dosyalar</h2><div id="rlist"></div><div class="acts"><button id="rclear">Listeyi temizle</button><button id="rclose" class="pri">Kapat</button></div></div></div>
+<div id="sdlg" class="dlg" hidden role="dialog" aria-label="Görüntü"><div class="box"><h2>Görüntü</h2><img id="simg" alt="Modelin ekran görüntüsü"><p class="empty" id="smsg" style="margin-top:8px">Görüntüye uzun basarak ya da sağ tıklayarak kaydedebilirsiniz.</p><div class="acts"><button id="scopy">Kopyala</button><button id="sclose" class="pri">Kapat</button></div></div></div>
 <div id="kdlg" hidden role="dialog" aria-label="Klavye kısayolları"><div class="box"><h2>Klavye kısayolları</h2>
 <dl class="kv" id="klist"></dl><button id="kclose">Kapat</button></div></div>
 
@@ -192,6 +219,13 @@ svg.ic{width:22px;height:22px;display:block}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const DB=(()=>{let p=null;const open=()=>p||(p=new Promise((ok,no)=>{try{const r=indexedDB.open('stepviewer',1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('files'))d.createObjectStore('files',{keyPath:'key'});if(!d.objectStoreNames.contains('notes'))d.createObjectStore('notes')};
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>{p=null;no(r.error)}}catch(e){p=null;no(e)}}));
+ const tx=(st,mode,fn)=>open().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}));
+ return{get:(st,k)=>tx(st,'readonly',s=>s.get(k)),put:(st,v,k)=>tx(st,'readwrite',s=>k===undefined?s.put(v):s.put(v,k)),del:(st,k)=>tx(st,'readwrite',s=>s.delete(k)),
+  all:st=>tx(st,'readonly',s=>s.getAll()),clear:st=>tx(st,'readwrite',s=>s.clear())}})();
+let curBlob=null,curSize=0,curSample=false,fileKey='',notes=[],noteOn=false,nEdit=null,nPending=null,measMode='smart',mpts=[];
 
 /* ---- custom cube icons ---- */
 const T='12,3 20,7.5 12,12 4,7.5',Lf='4,7.5 12,12 12,21 4,16.5',Rf='12,12 20,7.5 20,16.5 12,21';
@@ -254,7 +288,7 @@ async function openZip(buf,name){
  ents.forEach(f=>{const b=document.createElement('button');const sz=f._data&&f._data.uncompressedSize;b.style.cssText='padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;text-align:left;background:var(--pan2)';
   b.textContent=f.name+(sz?'  ·  '+(sz/1048576).toFixed(1)+' MB':'');b.onclick=()=>take(f);$('zl').appendChild(b)});
  status('ZIP: dosya seçin')}
-function parse(buf,name){
+function parse(buf,name,opts){
  if(busy)return;const ext=(name.includes('.')?name.split('.').pop():'').toLowerCase();
  if(NOSUP[ext]){showOv('Bu dosya türü açılamıyor',NOSUP[ext]+' dosyası (.'+ext+'). Lütfen CAD programınızdan STEP (.step / .stp) olarak dışa aktarıp tekrar deneyin.');status('Desteklenmeyen tür');return}
  if(!buf.byteLength){showOv('Dosya boş','0 bayt geldi. Telefonda bulut (Drive vb.) dosyası seçtiyseniz önce cihaza indirip tekrar deneyin.');return}
@@ -265,7 +299,7 @@ function parse(buf,name){
  else if(/^.{72}S\s*0*1\s*$/m.test(head.split(/\r?\n/)[0]||''))format='iges';
  else if(head.startsWith('DBRep_DrawableShape')||head.includes('CASCADE Topology'))format='brep';
  else if(format==='step'){showOv('STEP dosyası gibi görünmüyor','Dosya "ISO-10303-21" başlığıyla başlamıyor. Dosya bozuk, yarım inmiş ya da başka bir formatta olabilir.');status('Geçersiz dosya');return}
- busy=true;t0=performance.now();curName=name;stat='hazırlanıyor';
+ busy=true;t0=performance.now();curName=name;stat='hazırlanıyor';curSize=buf.byteLength;curSample=!!(opts&&opts.sample);curBlob=curSample?null:new Blob([buf]);
  const mb=(buf.byteLength/1048576).toFixed(1);showOv(name,mb+' MB',true);status('Yükleniyor…');
  clearInterval(timer);timer=setInterval(()=>{const o=$('ovs');if(o)o.textContent=mb+' MB · '+stat+' · '+((performance.now()-t0)/1000).toFixed(0)+' sn'},500);
  if(!worker){worker=new Worker('worker.js');worker.onmessage=onW;worker.onerror=e=>{e.preventDefault&&e.preventDefault();const m=String(e.message||'');worker.terminate();worker=null;fail(/memory|bellek|OOM|alloc/i.test(m)?'Dosya bu cihazın tarayıcı belleği için çok büyük. Bilgisayarda deneyin ya da kaliteyi Kaba yapın.':'Çözümleyici çöktü. '+m)}}
@@ -279,7 +313,7 @@ function onW(e){const d=e.data;
  if(d.type==='done'){busy=false;clearInterval(timer);
   if(!d.meshes.length){fail('Dosya okundu ama içinde katı ya da yüzey geometrisi yok (yalnızca çizgi / nokta verisi olabilir).');return}
   try{build(d.root,d.meshes)}catch(err){fail('Model oluşturulurken hata: '+(err&&err.message||err));return}
-  hideOv();status('Hazır · '+((performance.now()-t0)/1000).toFixed(1)+' sn')}}
+  hideOv();status('Hazır · '+((performance.now()-t0)/1000).toFixed(1)+' sn');afterLoad()}}
 
 function build(root,ms){
  clearMeas();removeCaps();
@@ -503,31 +537,169 @@ function relate(p,q){const A=p.f,B=q.f,out=[];if(!A||!B)return out;
   if(d<0.02)out.push(['Eksen – düzlem mesafesi',fmt(Math.abs(W(xo,X).sub(P.p.clone().add(po.m.position)).dot(P.n)),3)+' mm']);
   else out.push(['Eksen – düzlem açısı',fmt(Math.asin(Math.min(1,d))*180/Math.PI,2)+'°'])}}
  return out}
-function clearMeas(){picks.forEach(k=>k.hl&&k.m.remove(k.hl));picks=[];if(mobj){S.remove(mobj);mobj=null}labels.forEach(l=>l.el.remove());labels=[];$('pMeasW').hidden=true}
+const PINK=0xff5c8a;
+const MM={smart:'Yüzey seçin: silindirde çap, konikte açı, düzlemde alan; iki yüzey arası ilişki',edge:'Bir kenara dokunun: uzunluk, delik kenarında çap',angle:'Üç nokta seçin: açı ortadaki noktada ölçülür',thick:'Bir yüzeye dokunun: o noktadaki et kalınlığı',coord:'Bir noktaya dokunun: X, Y, Z koordinatı'};
+function clearMeas(){picks.forEach(k=>k.hl&&k.m.remove(k.hl));picks=[];mpts=[];if(mobj){S.remove(mobj);mobj=null}labels.forEach(l=>l.el.remove());labels=[];$('pMeasW').hidden=true}
 function addLabel(txt,pos,res){const el=document.createElement('div');el.className='ml'+(res?' res':'');el.textContent=txt;$('labels').appendChild(el);labels.push({el,pos})}
-function drawMeas(){if(mobj)S.remove(mobj);mobj=new THREE.Group();labels.forEach(l=>l.el.remove());labels=[];const s=RAD*.01;
- picks.forEach(k=>{const b=new THREE.Mesh(new THREE.SphereGeometry(s,16,12),new THREE.MeshBasicMaterial({color:0xff5c8a,depthTest:false}));b.position.copy(k.pt);b.renderOrder=2e6;mobj.add(b);addLabel(shortLbl(k.f),k.pt)});
+function newVis(){if(mobj)S.remove(mobj);mobj=new THREE.Group();S.add(mobj);labels.forEach(l=>l.el.remove());labels=[]}
+function dot(p){const b=new THREE.Mesh(new THREE.SphereGeometry(RAD*.01,16,12),new THREE.MeshBasicMaterial({color:PINK,depthTest:false}));b.position.copy(p);b.renderOrder=2e6;mobj.add(b)}
+function pline(pts,dashed,closed){const g=new THREE.BufferGeometry().setFromPoints(closed?[...pts,pts[0]]:pts);
+ const mat=dashed?new THREE.LineDashedMaterial({color:PINK,depthTest:false,dashSize:RAD*.02,gapSize:RAD*.012}):new THREE.LineBasicMaterial({color:PINK,depthTest:false});
+ const l=new THREE.Line(g,mat);if(dashed)l.computeLineDistances();l.renderOrder=2e6;mobj.add(l)}
+function showRes(title,rows){$('pMeas').innerHTML='<p style="margin:6px 0 2px;font-weight:600">'+esc(title)+'</p><dl class="kv">'+rows.map(([k,v,b])=>'<dt>'+k+'</dt><dd>'+(b?'<b>'+v+'</b>':v)+'</dd>').join('')+'</dl>';
+ $('pMeasW').hidden=false;if(narrow()&&$('right').classList.contains('off'))status(rows.filter(r=>r[2]).map(r=>r[0]+' '+r[1]).join(' · ')||title)}
+function drawMeas(){newVis();
+ picks.forEach(k=>{dot(k.pt);addLabel(shortLbl(k.f),k.pt)});
  let html=picks.map((k,i)=>'<p style="margin:6px 0 2px;font-weight:600">Seçim '+(i+1)+(k.m.userData.node?' · '+esc(k.m.userData.node.name):'')+'</p><dl class="kv">'+detail(k.f)+'</dl>').join('');
- if(picks.length===2){const g=new THREE.BufferGeometry().setFromPoints([picks[0].pt,picks[1].pt]),l=new THREE.Line(g,new THREE.LineDashedMaterial({color:0xff5c8a,depthTest:false,dashSize:RAD*.02,gapSize:RAD*.012}));l.computeLineDistances();l.renderOrder=2e6;mobj.add(l);
+ if(picks.length===2){pline([picks[0].pt,picks[1].pt],true);
   const d=picks[1].pt.clone().sub(picks[0].pt),rel=relate(picks[0],picks[1]),mid=picks[0].pt.clone().add(picks[1].pt).multiplyScalar(.5);
   addLabel(rel.length?(rel[0][1]==='eş eksenli'?'Eş eksenli':rel[0][1]):fmt(d.length(),2)+' mm',mid,true);
   html+='<p style="margin:10px 0 2px;font-weight:600">Sonuç</p><dl class="kv">'+rel.map(([k,v])=>'<dt>'+k+'</dt><dd><b>'+v+'</b></dd>').join('')+
    '<dt>Noktalar arası</dt><dd>'+fmt(d.length(),3)+' mm</dd><dt>ΔX</dt><dd>'+fmt(Math.abs(d.x),3)+' mm</dd><dt>ΔY</dt><dd>'+fmt(Math.abs(d.y),3)+' mm</dd><dt>ΔZ</dt><dd>'+fmt(Math.abs(d.z),3)+' mm</dd></dl>'}
- $('pMeas').innerHTML=html;$('pMeasW').hidden=false;S.add(mobj)}
+ $('pMeas').innerHTML=html;$('pMeasW').hidden=false;
+ if(narrow()&&$('right').classList.contains('off'))status(picks.map(k=>shortLbl(k.f)).join(' / '))}
 function highlight(m,f){const g=new THREE.BufferGeometry();g.setAttribute('position',m.geometry.attributes.position);
  g.setIndex(new THREE.BufferAttribute(m.geometry.index.array.slice(3*f.f0,3*(f.f1+1)),1));
  const h=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xff5c8a,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,clippingPlanes:m.material.clippingPlanes}));
  h.renderOrder=1.5e6;m.add(h);return h}
-function setMeas(on){measOn=on;$('meas').setAttribute('aria-pressed',on);cv.classList.toggle('meas',on);clearMeas();
- $('hint').hidden=!on;$('hint').textContent='Ölçü: yüzey seçin (silindirde çap gösterilir) · Esc ile çıkın';status(on?'Ölçü modu':'Hazır')}
+function solve3(A,b){const M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<3;i++){let m=i;for(let k=i+1;k<3;k++)if(Math.abs(M[k][i])>Math.abs(M[m][i]))m=k;[M[i],M[m]]=[M[m],M[i]];
+ if(Math.abs(M[i][i])<1e-14)return null;for(let k=0;k<3;k++)if(k!==i){const f=M[k][i]/M[i][i];for(let j=i;j<4;j++)M[k][j]-=f*M[i][j]}}return [0,1,2].map(i=>M[i][3]/M[i][i])}
+const vkey=(x,y,z)=>x.toFixed(3)+','+y.toFixed(3)+','+z.toFixed(3);
+function edgeData(m){if(m.userData.eg)return m.userData.eg;const had=!!m.userData.edge;addEdges(m);if(!had)m.userData.edge.visible=mode==='edge'||mode==='xray';
+ const pos=m.userData.edge.geometry.attributes.position.array,map=new Map(),n=pos.length/6;
+ for(let s=0;s<n;s++)for(const v of [2*s,2*s+1]){const k=vkey(pos[3*v],pos[3*v+1],pos[3*v+2]);let a=map.get(k);if(!a)map.set(k,a=[]);a.push(s)}
+ return m.userData.eg={pos,map}}
+function chain(m,s0){const {pos,map}=edgeData(m),V=i=>new THREE.Vector3(pos[3*i],pos[3*i+1],pos[3*i+2]),used=new Set([s0]);
+ const pts=[V(2*s0),V(2*s0+1)];let closed=false;const cosL=Math.cos(40*Math.PI/180);
+ const grow=fwd=>{for(let g=0;g<20000;g++){const end=fwd?pts[pts.length-1]:pts[0],prev=fwd?pts[pts.length-2]:pts[1],k=vkey(end.x,end.y,end.z);
+   const c=(map.get(k)||[]).filter(s=>!used.has(s));if(c.length!==1)return;const s=c[0],a=V(2*s),b=V(2*s+1),nxt=vkey(a.x,a.y,a.z)===k?b:a;
+   const d1=end.clone().sub(prev).normalize(),d2=nxt.clone().sub(end).normalize();if(d1.dot(d2)<cosL)return;used.add(s);
+   const other=fwd?pts[0]:pts[pts.length-1];if(nxt.distanceTo(other)<1e-6){closed=true;return}fwd?pts.push(nxt):pts.unshift(nxt)}};
+ grow(true);if(!closed)grow(false);return{pts,closed}}
+function edgeInfo(pts,closed){let L=0;for(let i=1;i<pts.length;i++)L+=pts[i].distanceTo(pts[i-1]);if(closed)L+=pts[pts.length-1].distanceTo(pts[0]);
+ const r={len:L,closed,type:'curve'},a=pts[0],b=pts[pts.length-1],tol=1e-3*Math.max(1,L);
+ if(!closed){const d=b.clone().sub(a),dl=d.length();if(dl>1e-9){const u=d.clone().divideScalar(dl);if(Math.max(...pts.map(p=>p.clone().sub(a).cross(u).length()))<tol){r.type='line';r.dir=u;return r}}}
+ if(pts.length>=3){const c=pts.reduce((q,p)=>q.add(p),new THREE.Vector3()).multiplyScalar(1/pts.length),M=[[0,0,0],[0,0,0],[0,0,0]];
+  pts.forEach(p=>{const d=[p.x-c.x,p.y-c.y,p.z-c.z];for(let i=0;i<3;i++)for(let j=0;j<3;j++)M[i][j]+=d[i]*d[j]});
+  const nrm=eig3(M)[0].v.normalize();
+  if(Math.max(...pts.map(p=>Math.abs(p.clone().sub(c).dot(nrm))))<tol){const u=new THREE.Vector3().crossVectors(nrm,Math.abs(nrm.x)<.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0)).normalize(),w=new THREE.Vector3().crossVectors(nrm,u);
+   const A=[[0,0,0],[0,0,0],[0,0,0]],B=[0,0,0];pts.forEach(p=>{const d=p.clone().sub(c),x=d.dot(u),y=d.dot(w),z=-(x*x+y*y),row=[x,y,1];for(let i=0;i<3;i++){B[i]+=row[i]*z;for(let j=0;j<3;j++)A[i][j]+=row[i]*row[j]}});
+   const q=solve3(A,B);if(q){const cx=-q[0]/2,cy=-q[1]/2,R=Math.sqrt(cx*cx+cy*cy-q[2]);
+    const rms=Math.sqrt(pts.reduce((t,p)=>{const d=p.clone().sub(c);return t+(Math.hypot(d.dot(u)-cx,d.dot(w)-cy)-R)**2},0)/pts.length);
+    if(isFinite(R)&&rms<0.005*R+1e-4){r.type=closed?'circle':'arc';r.R=R;r.n=nrm;r.center=c.clone().addScaledVector(u,cx).addScaledVector(w,cy);
+     if(!closed){const ang=p=>{const d=p.clone().sub(r.center);return Math.atan2(d.dot(w),d.dot(u))};let tot=0;for(let i=1;i<pts.length;i++){let da=ang(pts[i])-ang(pts[i-1]);if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;tot+=da}r.arc=Math.abs(tot)*180/Math.PI;r.len=r.R*Math.abs(tot)}}}}}
+ return r}
+function pickEdge(e){const sh=pick(e),r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);
+ const d=cam.position.distanceTo(ctr.target),wpp=2*d*Math.tan(cam.fov*Math.PI/360)/r.height;ray.params.Line.threshold=wpp*(e.pointerType==='touch'?16:9);
+ const objs=meshes.filter(m=>m.visible).map(m=>{edgeData(m);return m.userData.edge});
+ const hs=ray.intersectObjects(objs,false).filter(h=>!secOn||clip.distanceToPoint(h.point)>=-1e-6);ray.params.Line.threshold=1;
+ const lim=sh&&sh.object.userData.op>=.5?sh.distance+wpp*24:Infinity;return hs.find(x=>x.distance<=lim)||null}
+const nm=m=>m.userData.node?m.userData.node.name:'';
+function surfNormal(m,h){const fi=faceIdx(m,h.faceIndex),f=fi>=0?analyze(m,fi):null,lp=h.point.clone().sub(m.position);
+ if(f&&f.type==='plane')return f.n.clone();
+ if(f&&f.type==='cyl'){const d=lp.clone().sub(f.o);d.addScaledVector(f.axis,-d.dot(f.axis));if(d.lengthSq()>1e-12)return d.normalize()}
+ const na=m.geometry.attributes.normal;if(na&&h.face){const g=m.geometry.attributes.position,A=new THREE.Vector3().fromBufferAttribute(g,h.face.a),B=new THREE.Vector3().fromBufferAttribute(g,h.face.b),C=new THREE.Vector3().fromBufferAttribute(g,h.face.c);
+  const bc=new THREE.Vector3();THREE.Triangle.getBarycoord(lp,A,B,C,bc);const n=new THREE.Vector3().fromBufferAttribute(na,h.face.a).multiplyScalar(bc.x)
+   .add(new THREE.Vector3().fromBufferAttribute(na,h.face.b).multiplyScalar(bc.y)).add(new THREE.Vector3().fromBufferAttribute(na,h.face.c).multiplyScalar(bc.z));if(n.lengthSq()>1e-12)return n.normalize()}
+ return h.face.normal.clone()}
+function snapTo(lp,f){if(!f)return lp.clone();if(f.type==='plane')return lp.clone().addScaledVector(f.n,-lp.clone().sub(f.p).dot(f.n));
+ if(f.type==='cyl'){const d=lp.clone().sub(f.o),t=d.dot(f.axis),r=d.clone().addScaledVector(f.axis,-t);if(r.lengthSq()>1e-12)return f.o.clone().addScaledVector(f.axis,t).add(r.setLength(f.R))}return lp.clone()}
+function rayHit(o,d,f,ta){if(!f)return null;if(f.type==='plane'){const dn=d.dot(f.n);if(Math.abs(dn)<1e-9)return null;return f.p.clone().sub(o).dot(f.n)/dn}
+ if(f.type==='cyl'){const w=o.clone().sub(f.o),wp=w.clone().addScaledVector(f.axis,-w.dot(f.axis)),dp=d.clone().addScaledVector(f.axis,-d.dot(f.axis)),A=dp.dot(dp),B=2*wp.dot(dp),C=wp.dot(wp)-f.R*f.R,D=B*B-4*A*C;
+  if(A<1e-12||D<0)return null;const r=[(-B-Math.sqrt(D))/(2*A),(-B+Math.sqrt(D))/(2*A)].filter(x=>x>0);if(!r.length)return null;return r.reduce((p,q)=>Math.abs(q-ta)<Math.abs(p-ta)?q:p)}return null}
+function measClick(e){
+ if(measMode==='edge'){const h=pickEdge(e);if(!h){status('Kenar bulunamadı: kenar çizgisine daha yakın dokunun');return}
+  const m=h.object.parent,{pts,closed}=chain(m,Math.floor(h.index/2)),off=m.position,W=pts.map(p=>p.clone().add(off)),inf=edgeInfo(pts,closed);
+  newVis();pline(W,false,closed);if(!closed){dot(W[0]);dot(W[W.length-1])}let lbl,rows;
+  if(inf.type==='circle'){lbl='Ø '+fmt(2*inf.R,2);rows=[['Tür','Daire kenarı'],['Çap','Ø '+fmt(2*inf.R,3)+' mm',1],['Yarıçap','R '+fmt(inf.R,3)+' mm'],['Çevre',fmt(2*Math.PI*inf.R,2)+' mm'],['Normal',AXN(inf.n)]]}
+  else if(inf.type==='arc'){lbl='R '+fmt(inf.R,2)+' · '+fmt(inf.arc,1)+'°';rows=[['Tür','Yay'],['Yarıçap','R '+fmt(inf.R,3)+' mm',1],['Çap','Ø '+fmt(2*inf.R,3)+' mm'],['Yay açısı',fmt(inf.arc,2)+'°',1],['Yay uzunluğu',fmt(inf.len,3)+' mm']]}
+  else if(inf.type==='line'){lbl=fmt(inf.len,2)+' mm';rows=[['Tür','Doğru kenar'],['Uzunluk',fmt(inf.len,3)+' mm',1],['Yön',AXN(inf.dir)]]}
+  else{lbl=fmt(inf.len,2)+' mm';rows=[['Tür','Eğri kenar'],['Uzunluk',fmt(inf.len,3)+' mm',1]]}
+  addLabel(lbl,inf.center?inf.center.clone().add(off):W[Math.floor(W.length/2)],true);showRes('Kenar · '+nm(m),rows);return}
+ const h=pick(e);if(!h)return;const m=h.object,p=h.point.clone();
+ if(measMode==='coord'){const q=p.clone().sub(m.position);newVis();dot(p);addLabel('X '+fmt(q.x,2)+' · Y '+fmt(q.y,2)+' · Z '+fmt(q.z,2),p,true);
+  showRes('Nokta · '+nm(m),[['X',fmt(q.x,3)+' mm',1],['Y',fmt(q.y,3)+' mm',1],['Z',fmt(q.z,3)+' mm',1]]);return}
+ if(measMode==='thick'){const n=surfNormal(m,h);if(n.dot(ray.ray.direction)>0)n.negate();const eps=RAD*1e-5,off=m.position;
+  const f1=analyze(m,faceIdx(m,h.faceIndex)>=0?faceIdx(m,h.faceIndex):0),lp=p.clone().sub(off),s0=snapTo(lp,faceIdx(m,h.faceIndex)>=0?f1:null),dir=n.clone().negate();
+  const r2=new THREE.Raycaster(s0.clone().add(off).addScaledVector(n,-eps),dir);const hs=r2.intersectObject(m,false).filter(x=>x.distance>eps*4);newVis();dot(s0.clone().add(off));
+  if(!hs.length){addLabel('Karşı yüzey yok',p);showRes('Et kalınlığı · '+nm(m),[['Sonuç','Karşı yüzey bulunamadı']]);return}
+  let t=hs[0].distance+eps;const fi2=faceIdx(m,hs[0].faceIndex);if(fi2>=0){const te=rayHit(s0,dir,analyze(m,fi2),t);if(te!==null&&Math.abs(te-t)<0.05*t+RAD*1e-3)t=te}
+  const q=s0.clone().addScaledVector(dir,t).add(off),P0=s0.clone().add(off);dot(q);pline([P0,q],false);addLabel(fmt(t,2)+' mm',P0.clone().add(q).multiplyScalar(.5),true);
+  showRes('Et kalınlığı · '+nm(m),[['Kalınlık',fmt(t,3)+' mm',1],['Ölçü yönü',AXN(n)]]);return}
+ if(measMode==='angle'){if(mpts.length>=3)mpts=[];mpts.push(p);newVis();mpts.forEach(dot);if(mpts.length>=2)pline(mpts,false);
+  if(mpts.length===3){const [A,B,C]=mpts,u=A.clone().sub(B),v=C.clone().sub(B),ang=u.angleTo(v)*180/Math.PI;addLabel(fmt(ang,2)+'°',B,true);
+   showRes('Üç nokta açısı',[['Açı',fmt(ang,3)+'°',1],['Tamamlayıcı',fmt(180-ang,3)+'°'],['1. kol',fmt(u.length(),3)+' mm'],['2. kol',fmt(v.length(),3)+' mm']]);$('hint').textContent='Yeni açı için tekrar dokunun · Esc ile çıkın'}
+  else{addLabel(mpts.length===1?'1. nokta':'Köşe',p);$('hint').textContent=mpts.length===1?'İkinci noktayı (açının köşesi) seçin':'Üçüncü noktayı seçin'}return}
+ if(picks.length===2)clearMeas();const fi=faceIdx(m,h.faceIndex),f=fi>=0?analyze(m,fi):null;picks.push({m,pt:p,f,hl:f?highlight(m,f):null});drawMeas();
+ $('hint').textContent=picks.length===1?shortLbl(f)+' · ikinci yüzeyi seçin ya da yeni ölçüye geçin':'Yeni ölçü için tekrar dokunun · Esc ile çıkın'}
+function setMeas(on){if(on&&noteOn)setNote(false);measOn=on;$('meas').setAttribute('aria-pressed',on);cv.classList.toggle('meas',on);clearMeas();$('tpMeas').hidden=!on;
+ $('hint').hidden=!on;$('hint').textContent=MM[measMode]+' · Esc ile çıkın';status(on?'Ölçü modu':'Hazır')}
 $('meas').onclick=()=>setMeas(!measOn);
+document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{measMode=b.dataset.mm;document.querySelectorAll('[data-mm]').forEach(x=>x.setAttribute('aria-pressed',x===b));clearMeas();$('hint').textContent=MM[measMode]});
+
+/* ---- notes ---- */
+function setNote(on){if(on&&measOn)setMeas(false);noteOn=on;$('noteb').setAttribute('aria-pressed',on);cv.classList.toggle('meas',on);$('hint').hidden=!on;
+ $('hint').textContent='Not eklemek istediğiniz yere dokunun · Esc ile çıkın';status(on?'Not modu':'Hazır')}
+$('noteb').onclick=()=>setNote(!noteOn);
+function openNote(n,pend){nEdit=n||null;nPending=pend||null;$('nttl').textContent=n?'Notu düzenle':'Not ekle';$('ntext').value=n?n.text:'';$('ndel').hidden=!n;$('ndlg').hidden=false;setTimeout(()=>$('ntext').focus(),50)}
+$('ncancel').onclick=()=>{$('ndlg').hidden=true};
+$('ntext').addEventListener('keydown',e=>{if(e.key==='Escape')$('ndlg').hidden=true;if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('nsave').click()});
+$('nsave').onclick=()=>{const t=$('ntext').value.trim();if(!t){$('ntext').focus();return}
+ if(nEdit)nEdit.text=t;else if(nPending){const m=nPending.m;notes.push({id:Date.now(),mi:meshes.indexOf(m),lp:nPending.p.clone().sub(m.position).toArray(),text:t})}
+ $('ndlg').hidden=true;renderNotes();saveNotes()};
+$('ndel').onclick=()=>{if(nEdit){notes=notes.filter(n=>n!==nEdit);renderNotes();saveNotes()}$('ndlg').hidden=true};
+function renderNotes(){document.querySelectorAll('.ml.nt').forEach(x=>x.remove());meshes.forEach(m=>{(m.userData.pins||[]).forEach(q=>m.remove(q));m.userData.pins=[]});
+ notes.forEach((n,i)=>{const m=meshes[n.mi];n._el=null;n._obj=null;if(!m)return;
+  const sp=new THREE.Mesh(new THREE.SphereGeometry(RAD*.009,14,10),new THREE.MeshBasicMaterial({color:0xffd166,depthTest:false}));sp.position.fromArray(n.lp);sp.renderOrder=2e6;m.add(sp);m.userData.pins.push(sp);n._obj=sp;
+  const el=document.createElement('div');el.className='ml nt';el.textContent=(i+1)+'. '+n.text;el.title=n.text;el.onclick=()=>openNote(n);$('labels').appendChild(el);n._el=el});
+ $('pNotesW').hidden=!notes.length;
+ $('pNotes').innerHTML=notes.map((n,i)=>'<div class="nl" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(n.text)+'</span><button data-act="ed" aria-label="Düzenle"><i class="ti ti-pencil" aria-hidden="true"></i></button><button data-act="rm" aria-label="Sil"><i class="ti ti-trash" aria-hidden="true"></i></button></div>').join('')}
+$('pNotes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=notes[+b.closest('.nl').dataset.i];if(!n)return;if(b.dataset.act==='ed')openNote(n);else{notes=notes.filter(x=>x!==n);renderNotes();saveNotes()}};
+function saveNotes(){if(!fileKey)return;DB.put('notes',notes.map(({id,mi,lp,text})=>({id,mi,lp,text})),fileKey).catch(()=>{})}
+function loadNotes(){notes=[];renderNotes();DB.get('notes',fileKey).then(v=>{if(Array.isArray(v)){notes=v.filter(n=>n&&Array.isArray(n.lp)&&n.lp.length===3&&typeof n.text==='string'&&Number.isInteger(n.mi));renderNotes()}}).catch(()=>{})}
+
+/* ---- snapshot & share ---- */
+function snapshot(maxW){const W=vp.clientWidth,H=vp.clientHeight;R.setViewport(0,0,W,H);R.clear();R.render(S,cam);
+ const src=R.domElement,sc=maxW?Math.min(1,maxW/src.width):1,c=document.createElement('canvas');c.width=Math.round(src.width*sc);c.height=Math.round(src.height*sc);
+ const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);if(maxW)return c;
+ const k=c.width/W,vr=vp.getBoundingClientRect();
+ document.querySelectorAll('#labels .ml').forEach(el=>{if(el.style.display==='none')return;const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  const L=(r.left-vr.left)*k,T=(r.top-vr.top)*k,w=r.width*k,h=r.height*k;if(L+w<0||T+h<0||L>c.width||T>c.height)return;
+  x.fillStyle=cs.backgroundColor;x.strokeStyle=cs.borderColor;x.lineWidth=Math.max(1,k);x.beginPath();if(x.roundRect)x.roundRect(L,T,w,h,4*k);else x.rect(L,T,w,h);x.fill();x.stroke();
+  x.fillStyle=cs.color;x.font='600 '+(parseFloat(cs.fontSize)*k)+'px "Hanken Grotesk",sans-serif';x.textBaseline='middle';x.save();x.beginPath();x.rect(L,T,w,h);x.clip();x.fillText(el.textContent,L+8*k,T+h/2);x.restore()});
+ const fh=28*k;x.fillStyle='rgba(21,25,29,.85)';x.fillRect(0,c.height-fh,c.width,fh);x.fillStyle='#e8edf2';x.font=(13*k)+'px "Hanken Grotesk",sans-serif';x.textBaseline='middle';
+ x.fillText('STEP Görüntüleyici · '+curName+' · '+new Date().toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}),10*k,c.height-fh/2);return c}
+function share(){if(!meshes.length)return;let c;try{c=snapshot()}catch(e){status('Görüntü alınamadı');return}
+ const url=c.toDataURL('image/png'),fn=(curName.replace(/\.[^.]+$/,'')||'model').replace(/[^\w\-. ]+/g,'_')+'.png';
+ if(window.AndroidApp&&AndroidApp.shareImage){try{AndroidApp.shareImage(url.slice(url.indexOf(',')+1),fn);return}catch(e){}}
+ $('simg').src=url;$('smsg').textContent='Görüntüye uzun basarak ya da sağ tıklayarak kaydedebilirsiniz.';$('sdlg').hidden=false;
+ $('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
+ $('scopy').onclick=()=>c.toBlob(b=>{navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>{$('smsg').textContent='Panoya kopyalandı.'}).catch(()=>{$('smsg').textContent='Kopyalanamadı. Görüntüye uzun basarak kaydedin.'})},'image/png')}
+$('shot').onclick=share;$('sclose').onclick=()=>{$('sdlg').hidden=true};
+
+/* ---- recent files ---- */
+function afterLoad(){fileKey=curName+'|'+curSize;loadNotes();if(curSample||!curBlob)return;const key=fileKey,blob=curBlob,name=curName,size=curSize;
+ setTimeout(()=>{let thumb='';try{thumb=snapshot(240).toDataURL('image/jpeg',.72)}catch(e){}
+  DB.put('files',{key,name,size,date:Date.now(),blob,thumb}).then(pruneRecent).catch(()=>{})},500)}
+function pruneRecent(){return DB.all('files').then(a=>{a.sort((p,q)=>q.date-p.date);let tot=0;const del=[];a.forEach((f,i)=>{tot+=f.size||0;if(i>=12||tot>300*1048576)del.push(f.key)});
+ return Promise.all(del.map(k=>Promise.all([DB.del('files',k),DB.del('notes',k)])))})}
+function openRecent(){$('rdlg').hidden=false;$('rlist').innerHTML='<p class="empty">Yükleniyor…</p>';
+ DB.all('files').then(a=>{a.sort((p,q)=>q.date-p.date);
+  $('rlist').innerHTML=a.length?a.map(f=>'<div class="ri" data-k="'+esc(f.key)+'" role="button" tabindex="0"><img alt="" src="'+(typeof f.thumb==='string'&&f.thumb.startsWith('data:image/')?esc(f.thumb):'')+'"><div class="rt"><b>'+esc(f.name)+'</b><span>'+
+   ((f.size||0)/1048576).toFixed(1)+' MB · '+esc(new Date(f.date).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}))+'</span></div><button class="rdel" aria-label="Listeden sil"><i class="ti ti-trash" aria-hidden="true"></i></button></div>').join('')
+   :'<p class="empty">Henüz dosya açılmadı. Açtığınız dosyalar burada listelenir; notlarıyla birlikte tekrar açabilirsiniz.</p>'})
+  .catch(()=>{$('rlist').innerHTML='<p class="empty">Bu tarayıcıda son dosyalar kaydedilemiyor.</p>'})}
+$('recent').onclick=openRecent;$('rclose').onclick=()=>{$('rdlg').hidden=true};
+$('rclear').onclick=()=>{Promise.all([DB.clear('files'),DB.clear('notes')]).then(openRecent).catch(()=>{})};
+$('rlist').onclick=e=>{const it=e.target.closest('.ri');if(!it)return;const k=it.dataset.k;
+ if(e.target.closest('.rdel')){Promise.all([DB.del('files',k),DB.del('notes',k)]).then(()=>{it.remove();if(!$('rlist').querySelector('.ri'))openRecent()});return}
+ DB.get('files',k).then(f=>{if(!f||!f.blob)return;$('rdlg').hidden=true;f.blob.arrayBuffer().then(b=>parse(b,f.name))}).catch(()=>status('Dosya açılamadı'))};
+$('rlist').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('ri')){e.preventDefault();e.target.click()}};
 cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
-cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const h=pick(e);
- if(measOn){if(!h)return;if(picks.length===2)clearMeas();const m=h.object,fi=faceIdx(m,h.faceIndex),f=fi>=0?analyze(m,fi):null;
-  picks.push({m,pt:h.point.clone(),f,hl:f?highlight(m,f):null});drawMeas();
-  $('hint').textContent=picks.length===1?shortLbl(f)+' · ikinci yüzeyi seçin ya da yeni ölçüye geçin':'Yeni ölçü için tekrar tıklayın · Esc ile çıkın';
-  if(narrow()&&$('right').classList.contains('off')&&picks.length===2)status(shortLbl(picks[0].f)+' / '+shortLbl(picks[1].f));return}
- selectNode(h?h.object.userData.node:null)});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+ if(measOn){measClick(e);return}
+ if(noteOn){const h=pick(e);if(h)openNote(null,{m:h.object,p:h.point.clone()});return}
+ const h=pick(e);selectNode(h?h.object.userData.node:null)});
 
 /* ---- panels, files, keys ---- */
 const narrow=()=>innerWidth<=820;
@@ -543,27 +715,28 @@ document.querySelector('label.tb').addEventListener('keydown',e=>{if(e.key==='En
 vp.addEventListener('dragleave',e=>{if(!vp.contains(e.relatedTarget)&&model&&!busy)hideOv()});
 vp.addEventListener('drop',e=>{e.preventDefault();ov.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)f.arrayBuffer().then(b=>parse(b,f.name));else if(model)hideOv()});
 function loadSample(){if(busy)return;showOv('Örnek montaj','indiriliyor',true);
- fetch('ornek.step').then(r=>r.arrayBuffer()).then(b=>parse(b,'ic_cap_kaldirma_aparati_v2.step')).catch(()=>showOv('Örnek yüklenemedi','Kendi dosyanızı açabilirsiniz.'))}
+ fetch('ornek.step').then(r=>r.arrayBuffer()).then(b=>parse(b,'ic_cap_kaldirma_aparati_v2.step',{sample:true})).catch(()=>showOv('Örnek yüklenemedi','Kendi dosyanızı açabilirsiniz.'))}
 $('sample').onclick=loadSample;
-const KEYS=[['O','Dosya aç'],['F','Sığdır (seçim varsa seçime)'],['1 – 4','İzometrik, ön, üst, sağ'],['E / W / X','Kenarlı, tel kafes, şeffaf'],['S','Kesit aç / kapat'],['P','Patlatma'],['M','Ölçü (yüzey: çap, konik, düzlem)'],['T','Seçileni şeffaf yap / geri al'],['I / H','Seçileni yalnız göster / gizle'],['Esc','Seçimi ve ölçüyü kaldır']];
+const KEYS=[['O','Dosya aç'],['F','Sığdır (seçim varsa seçime)'],['1 – 4','İzometrik, ön, üst, sağ'],['E / W / X','Kenarlı, tel kafes, şeffaf'],['S','Kesit aç / kapat'],['P','Patlatma'],['M','Ölçü (akıllı, kenar, açı, kalınlık, koordinat)'],['N','Not ekle'],['G','Görüntüyü paylaş'],['R','Son dosyalar'],['T','Seçileni şeffaf yap / geri al'],['I / H','Seçileni yalnız göster / gizle'],['Esc','Seçimi ve ölçüyü kaldır']];
 $('klist').innerHTML=KEYS.map(([k,v])=>'<dt><kbd>'+k+'</kbd></dt><dd style="text-align:left">'+v+'</dd>').join('');
 $('keys').onclick=()=>{$('kdlg').hidden=false;$('kclose').focus()};$('kclose').onclick=()=>$('kdlg').hidden=true;
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();
- if(k==='escape'){if(!$('kdlg').hidden){$('kdlg').hidden=true;return}if(measOn)setMeas(false);selectNode(null)}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();
+ if(k==='escape'){const d=['ndlg','rdlg','sdlg','kdlg'].find(i=>!$(i).hidden);if(d){$(d).hidden=true;return}if(measOn)setMeas(false);if(noteOn)setNote(false);selectNode(null)}
  else if(k==='o')$('fin').click();else if(k==='f')fit(sel?sub(sel):null);
  else if('1234'.includes(k))view(['iso','front','top','right'][+k-1]);
  else if(k==='e'||k==='w'||k==='x'){mode={e:'edge',w:'wire',x:'xray'}[k];applyMode()}
  else if(k==='s')setSec(!secOn);else if(k==='p')$('expon').click();else if(k==='m')setMeas(!measOn);
- else if(k==='t')toggleTr();else if(k==='i')$('iso1').click();else if(k==='h')$('hide1').click()});
+ else if(k==='t')toggleTr();else if(k==='n')setNote(!noteOn);else if(k==='g')share();else if(k==='r')openRecent();else if(k==='i')$('iso1').click();else if(k==='h')$('hide1').click()});
 
 /* ---- render loop ---- */
 function size(){const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(vp);size();
-const tmp=new THREE.Vector3();
+const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3();
 (function loop(){ctr.update();L1.position.copy(cam.position).add(tmp.set(RAD,RAD,RAD*2));L2.position.copy(cam.position).negate();
  const w=vp.clientWidth,h=vp.clientHeight;R.setViewport(0,0,w,h);R.clear();R.render(S,cam);
  TC.position.copy(cam.position).sub(ctr.target).normalize().multiplyScalar(4);TC.quaternion.copy(cam.quaternion);TC.up.copy(cam.up);
  const ts=Math.min(110,w*.26);R.clearDepth();R.setScissorTest(true);R.setScissor(8,8,ts,ts);R.setViewport(8,8,ts,ts);R.render(TS,TC);R.setScissorTest(false);
+ notes.forEach(n=>{if(!n._el||!n._obj)return;const p=n._obj.getWorldPosition(tmp2).project(cam),v=n._obj.parent&&n._obj.parent.visible&&p.z<1;n._el.style.display=v?'':'none';if(v){n._el.style.left=((p.x+1)/2*w)+'px';n._el.style.top=((1-p.y)/2*h)+'px'}});
  labels.forEach(l=>{const m=l.pos.clone().project(cam);l.el.style.left=((m.x+1)/2*w)+'px';l.el.style.top=((1-m.y)/2*h)+'px';l.el.style.display=m.z<1?'':'none'});
  requestAnimationFrame(loop)})();
 window.appOpenIncoming=()=>{const n=window.AndroidApp&&AndroidApp.pendingName();if(!n)return false;
