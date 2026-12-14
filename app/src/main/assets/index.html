@@ -607,8 +607,9 @@ function snapTo(lp,f){if(!f)return lp.clone();if(f.type==='plane')return lp.clon
 function rayHit(o,d,f,ta){if(!f)return null;if(f.type==='plane'){const dn=d.dot(f.n);if(Math.abs(dn)<1e-9)return null;return f.p.clone().sub(o).dot(f.n)/dn}
  if(f.type==='cyl'){const w=o.clone().sub(f.o),wp=w.clone().addScaledVector(f.axis,-w.dot(f.axis)),dp=d.clone().addScaledVector(f.axis,-d.dot(f.axis)),A=dp.dot(dp),B=2*wp.dot(dp),C=wp.dot(wp)-f.R*f.R,D=B*B-4*A*C;
   if(A<1e-12||D<0)return null;const r=[(-B-Math.sqrt(D))/(2*A),(-B+Math.sqrt(D))/(2*A)].filter(x=>x>0);if(!r.length)return null;return r.reduce((p,q)=>Math.abs(q-ta)<Math.abs(p-ta)?q:p)}return null}
+function measReset(){clearMeas();$('hint').textContent=MM[measMode]+' · Esc ile çıkın';status('Ölçü modu')}
 function measClick(e){
- if(measMode==='edge'){const h=pickEdge(e);if(!h){status('Kenar bulunamadı: kenar çizgisine daha yakın dokunun');return}
+ if(measMode==='edge'){const h=pickEdge(e);if(!h){if(!pick(e)){measReset();return}status('Kenar bulunamadı: kenar çizgisine daha yakın dokunun');return}
   const m=h.object.parent,{pts,closed}=chain(m,Math.floor(h.index/2)),off=m.position,W=pts.map(p=>p.clone().add(off)),inf=edgeInfo(pts,closed);
   newVis();pline(W,false,closed);if(!closed){dot(W[0]);dot(W[W.length-1])}let lbl,rows;
   if(inf.type==='circle'){lbl='Ø '+fmt(2*inf.R,2);rows=[['Tür','Daire kenarı'],['Çap','Ø '+fmt(2*inf.R,3)+' mm',1],['Yarıçap','R '+fmt(inf.R,3)+' mm'],['Çevre',fmt(2*Math.PI*inf.R,2)+' mm'],['Normal',AXN(inf.n)]]}
@@ -616,7 +617,7 @@ function measClick(e){
   else if(inf.type==='line'){lbl=fmt(inf.len,2)+' mm';rows=[['Tür','Doğru kenar'],['Uzunluk',fmt(inf.len,3)+' mm',1],['Yön',AXN(inf.dir)]]}
   else{lbl=fmt(inf.len,2)+' mm';rows=[['Tür','Eğri kenar'],['Uzunluk',fmt(inf.len,3)+' mm',1]]}
   addLabel(lbl,inf.center?inf.center.clone().add(off):W[Math.floor(W.length/2)],true);showRes('Kenar · '+nm(m),rows);return}
- const h=pick(e);if(!h)return;const m=h.object,p=h.point.clone();
+ const h=pick(e);if(!h){measReset();return}const m=h.object,p=h.point.clone();
  if(measMode==='coord'){const q=p.clone().sub(m.position);newVis();dot(p);addLabel('X '+fmt(q.x,2)+' · Y '+fmt(q.y,2)+' · Z '+fmt(q.z,2),p,true);
   showRes('Nokta · '+nm(m),[['X',fmt(q.x,3)+' mm',1],['Y',fmt(q.y,3)+' mm',1],['Z',fmt(q.z,3)+' mm',1]]);return}
  if(measMode==='thick'){const n=surfNormal(m,h);if(n.dot(ray.ray.direction)>0)n.negate();const eps=RAD*1e-5,off=m.position;
@@ -633,7 +634,7 @@ function measClick(e){
  if(picks.length===2)clearMeas();const fi=faceIdx(m,h.faceIndex),f=fi>=0?analyze(m,fi):null;picks.push({m,pt:p,f,hl:f?highlight(m,f):null});drawMeas();
  $('hint').textContent=picks.length===1?shortLbl(f)+' · ikinci yüzeyi seçin ya da yeni ölçüye geçin':'Yeni ölçü için tekrar dokunun · Esc ile çıkın'}
 function setMeas(on){if(on&&noteOn)setNote(false);measOn=on;$('meas').setAttribute('aria-pressed',on);cv.classList.toggle('meas',on);clearMeas();$('tpMeas').hidden=!on;
- $('hint').hidden=!on;$('hint').textContent=MM[measMode]+' · Esc ile çıkın';status(on?'Ölçü modu':'Hazır')}
+ $('hint').hidden=!on;$('hint').textContent=MM[measMode]+' · boşluğa dokunmak seçimi temizler · Esc ile çıkın';status(on?'Ölçü modu':'Hazır')}
 $('meas').onclick=()=>setMeas(!measOn);
 document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{measMode=b.dataset.mm;document.querySelectorAll('[data-mm]').forEach(x=>x.setAttribute('aria-pressed',x===b));clearMeas();$('hint').textContent=MM[measMode]});
 
